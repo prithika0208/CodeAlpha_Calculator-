@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium, fully responsive Modern Advanced Calculator website with glassmorphism UI, real-time preview, audio feedback, history, themes, and scientific features.">
+    <title>Quantum Calc - Modern Advanced Calculator</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+    <!-- Animated background elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <main class="app-container">
+        <!-- Floating Calculator Card -->
+        <article class="calculator-card" id="calculator">
+            <!-- Header section: Controls & Themes -->
+            <header class="calc-header">
+                <div class="brand">
+                    <span class="brand-dot"></span>
+                    <h1>Quantum Calc</h1>
+                </div>
+
+                <div class="controls-group">
+                    <!-- Sound Toggle -->
+                    <button id="toggle-sound" class="control-btn" aria-label="Toggle sound effects" title="Toggle Sound">
+                        <svg class="icon icon-sound-on" viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.85 14,18.71V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.77 16.5,12M3,9V15H7L12,20V4L7,9H3Z" />
+                        </svg>
+                        <svg class="icon icon-sound-off hidden" viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M3.27,3L2,4.27L8.73,11H3V17H7L12,22V14.27L17.73,20C16.67,20.62 15.39,21 14,21.18V23.18C15.91,22.95 17.65,22.19 19.1,21L20.73,22.63L22,21.37L3.27,3M12,4L9.91,6.09L12,8.18V4M14,3.23V5.29C14.73,5.5 15.42,5.84 16.05,6.29L14.62,7.72C14.42,7.61 14.21,7.5 14,7.43V9.43L15.65,11.08C15.82,10.15 16,9.11 16,8C16,6.23 15,4.71 13.5,3.97M19,12C19,12.78 18.84,13.53 18.56,14.22L20.06,15.72C20.66,14.6 21,13.34 21,12C21,7.72 18,4.14 14,3.23V5.29C16.89,6.15 19,8.83 19,12Z" />
+                        </svg>
+                    </button>
+
+                    <!-- History Toggle -->
+                    <button id="toggle-history" class="control-btn" aria-label="Toggle history panel" title="View History">
+                        <svg class="icon" viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M13.5,8H12V13L16.28,15.54L17,14.33L13.5,12.25V8M13,3A9,9 0 0,0 4,12H1L4.96,16.03L9,12H6A7,7 0 0,1 13,5A7,7 0 0,1 20,12A7,7 0 0,1 13,19C11.07,19 9.32,18.21 8.06,16.94L6.64,18.36C8.27,20 10.5,21 13,21A9,9 0 0,0 22,12A9,9 0 0,0 13,3Z" />
+                        </svg>
+                    </button>
+
+                    <!-- Theme Switcher Trigger (Dropdown) -->
+                    <div class="theme-dropdown">
+                        <button id="theme-btn" class="control-btn" aria-label="Change theme" title="Switch Theme">
+                            <svg class="icon" viewBox="0 0 24 24" width="20" height="20">
+                                <path fill="currentColor" d="M12,18C11.11,18 10.26,17.8 9.5,17.45C11.56,16.5 13,14.42 13,12C13,9.58 11.56,7.5 9.5,6.55C10.26,6.2 11.11,6 12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18M20,8.69V4H15.31L12,0.69L8.69,4H4V8.69L0.69,12L4,15.31V20H8.69L12,23.31L15.31,20H20V15.31L23.31,12L20,8.69Z" />
+                            </svg>
+                        </button>
+                        <div class="theme-menu" id="theme-menu">
+                            <button data-theme="dark" class="theme-opt active">Dark Mode</button>
+                            <button data-theme="light" class="theme-opt">Light Mode</button>
+                            <button data-theme="neon" class="theme-opt">Neon Theme</button>
+                            <button data-theme="purple" class="theme-opt">Purple Theme</button>
+                            <button data-theme="blue" class="theme-opt">Blue Theme</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Screen Area -->
+            <section class="calc-display-area">
+                <!-- Helper utility row: Copy & Paste -->
+                <div class="screen-utils">
+                    <button id="copy-btn" class="util-action-btn" title="Copy Result" aria-label="Copy Result">
+                        <svg viewBox="0 0 24 24" width="16" height="16">
+                            <path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z" />
+                        </svg>
+                        <span>Copy</span>
+                    </button>
+                    <button id="paste-btn" class="util-action-btn" title="Paste Expression" aria-label="Paste Expression">
+                        <svg viewBox="0 0 24 24" width="16" height="16">
+                            <path fill="currentColor" d="M19,20H5V8H19M19,6H16V4A2,2 0 0,0 14,2H10A2,2 0 0,0 8,4V6H5C3.89,6 3,6.89 3,8V20A2,2 0 0,0 5,22H19A2,2 0 0,0 21,20V8C21,6.89 20.1,6 19,6M10,4H14V6H10V4Z" />
+                        </svg>
+                        <span>Paste</span>
+                    </button>
+                    <span id="copy-toast" class="toast-popup">Copied!</span>
+                </div>
+
+                <div class="screen-wrapper">
+                    <!-- Small Active/History sub-display -->
+                    <div id="sub-display" class="calc-sub-display" aria-live="polite"></div>
+                    <!-- Main Expression/Input display -->
+                    <div id="main-display" class="calc-main-display" role="textbox" aria-readonly="true" aria-label="Calculator input">0</div>
+                    <!-- Real-time calculation preview -->
+                    <div id="preview-display" class="calc-preview-display" aria-live="polite"></div>
+                </div>
+            </section>
+
+            <!-- Buttons Keyboard Map Quicktip -->
+            <div class="keyboard-tip" id="kb-tip">
+                <span>Keyboard Active</span>
+            </div>
+
+            <!-- Buttons Grid -->
+            <section class="calc-keypad" aria-label="Calculator keypad">
+                <!-- Advanced / Scientific Operations Row 1 -->
+                <button class="key btn-sci" data-key="^" aria-label="Power of">^</button>
+                <button class="key btn-sci" data-key="sqr" aria-label="Square">x²</button>
+                <button class="key btn-sci" data-key="sqrt" aria-label="Square root">√</button>
+                <button class="key btn-sci" data-key="mod" aria-label="Modulo">mod</button>
+
+                <!-- Advanced / Scientific Operations Row 2 -->
+                <button class="key btn-sci" data-key="pi" aria-label="Pi">π</button>
+                <button class="key btn-sci" data-key="e" aria-label="Euler's constant">e</button>
+                <button class="key btn-sci" data-key="rand" aria-label="Random number between 0 and 1">Rand</button>
+                <button class="key btn-sci" data-key="+/-" aria-label="Toggle positive negative">±</button>
+
+                <!-- Standard Row 1 -->
+                <button class="key btn-action" data-key="clear" aria-label="Clear all">AC</button>
+                <button class="key btn-action" data-key="backspace" aria-label="Delete last character">⌫</button>
+                <button class="key btn-operator" data-key="(" aria-label="Left parenthesis">(</button>
+                <button class="key btn-operator" data-key=")" aria-label="Right parenthesis">)</button>
+
+                <!-- Standard Row 2 -->
+                <button class="key btn-num" data-key="7">7</button>
+                <button class="key btn-num" data-key="8">8</button>
+                <button class="key btn-num" data-key="9">9</button>
+                <button class="key btn-operator" data-key="/" aria-label="Divide">÷</button>
+
+                <!-- Standard Row 3 -->
+                <button class="key btn-num" data-key="4">4</button>
+                <button class="key btn-num" data-key="5">5</button>
+                <button class="key btn-num" data-key="6">6</button>
+                <button class="key btn-operator" data-key="*" aria-label="Multiply">×</button>
+
+                <!-- Standard Row 4 -->
+                <button class="key btn-num" data-key="1">1</button>
+                <button class="key btn-num" data-key="2">2</button>
+                <button class="key btn-num" data-key="3">3</button>
+                <button class="key btn-operator" data-key="-" aria-label="Subtract">-</button>
+
+                <!-- Standard Row 5 -->
+                <button class="key btn-num" data-key="0">0</button>
+                <button class="key btn-num" data-key=".">.</button>
+                <button class="key btn-num" data-key="%" aria-label="Percentage">%</button>
+                <button class="key btn-operator" data-key="+" aria-label="Add">+</button>
+
+                <!-- Equal Key spans multiple blocks depending on layout or matches accent -->
+                <button class="key btn-equal" data-key="=" aria-label="Calculate result">=</button>
+            </section>
+        </article>
+
+        <!-- Slide-out History Drawer -->
+        <aside class="history-panel" id="history-drawer" aria-label="Calculation history panel">
+            <header class="history-header">
+                <h2>Calculation History</h2>
+                <button id="close-history" class="control-btn" aria-label="Close history panel">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
+                    </svg>
+                </button>
+            </header>
+            
+            <div class="history-list-wrapper">
+                <ul class="history-list" id="history-list">
+                    <!-- History entries injected dynamically by JS -->
+                    <li class="history-empty">No calculations yet</li>
+                </ul>
+            </div>
+
+            <footer class="history-footer">
+                <button id="clear-all-history" class="clear-history-btn">
+                    <svg viewBox="0 0 24 24" width="16" height="16">
+                        <path fill="currentColor" d="M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M7,6H17V19H7V6M9,8V17H11V8H9M13,8V17H15V8H13Z" />
+                    </svg>
+                    Clear History
+                </button>
+            </footer>
+        </aside>
+    </main>
+
+    <!-- Main JavaScript Logic -->
+    <script src="script.js"></script>
+</body>
+</html>

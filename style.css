@@ -1,0 +1,1099 @@
+/* ==========================================================================
+   CSS CUSTOM VARIABLES & THEME SCHEMES
+   ========================================================================== */
+:root {
+    /* Fonts & Radii */
+    --font-primary: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 10px;
+    --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow-premium: 0 20px 40px rgba(0, 0, 0, 0.25);
+    
+    /* Layout Sizes */
+    --calc-width: 380px;
+    --calc-height: auto;
+}
+
+/* 1. Dark Mode (Default) */
+.theme-dark {
+    --bg-gradient: radial-gradient(circle at 10% 20%, rgb(15, 19, 28) 0%, rgb(24, 30, 46) 90.1%);
+    --glow-color-1: rgba(0, 242, 254, 0.2);
+    --glow-color-2: rgba(79, 172, 254, 0.25);
+    --glow-color-3: rgba(154, 0, 255, 0.15);
+    
+    /* Glassmorphic variables */
+    --glass-bg: rgba(26, 32, 48, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-shadow: rgba(0, 0, 0, 0.4);
+    
+    /* Typography colors */
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --text-accent: #00f2fe;
+    
+    /* Key color styling */
+    --key-num-bg: rgba(255, 255, 255, 0.04);
+    --key-num-border: rgba(255, 255, 255, 0.05);
+    --key-num-hover: rgba(255, 255, 255, 0.08);
+    --key-num-text: #f3f4f6;
+
+    --key-operator-bg: rgba(0, 242, 254, 0.06);
+    --key-operator-border: rgba(0, 242, 254, 0.15);
+    --key-operator-hover: rgba(0, 242, 254, 0.15);
+    --key-operator-text: #00f2fe;
+    --key-operator-glow: rgba(0, 242, 254, 0.4);
+
+    --key-sci-bg: rgba(255, 255, 255, 0.02);
+    --key-sci-border: rgba(255, 255, 255, 0.03);
+    --key-sci-hover: rgba(255, 255, 255, 0.06);
+    --key-sci-text: #a5b4fc;
+
+    --key-action-bg: rgba(239, 68, 68, 0.08);
+    --key-action-border: rgba(239, 68, 68, 0.18);
+    --key-action-hover: rgba(239, 68, 68, 0.2);
+    --key-action-text: #fca5a5;
+    --key-action-glow: rgba(239, 68, 68, 0.35);
+
+    --key-equal-bg: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+    --key-equal-text: #0b0f19;
+    --key-equal-glow: rgba(0, 242, 254, 0.5);
+
+    --panel-header-border: rgba(255, 255, 255, 0.06);
+}
+
+/* 2. Light Mode */
+.theme-light {
+    --bg-gradient: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+    --glow-color-1: rgba(106, 17, 203, 0.06);
+    --glow-color-2: rgba(37, 117, 252, 0.08);
+    --glow-color-3: rgba(243, 244, 246, 0.1);
+    
+    --glass-bg: rgba(255, 255, 255, 0.65);
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --glass-shadow: rgba(31, 38, 135, 0.1);
+    
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --text-accent: #2563eb;
+    
+    --key-num-bg: rgba(0, 0, 0, 0.02);
+    --key-num-border: rgba(0, 0, 0, 0.04);
+    --key-num-hover: rgba(0, 0, 0, 0.05);
+    --key-num-text: #1f2937;
+
+    --key-operator-bg: rgba(37, 117, 252, 0.08);
+    --key-operator-border: rgba(37, 117, 252, 0.15);
+    --key-operator-hover: rgba(37, 117, 252, 0.18);
+    --key-operator-text: #2563eb;
+    --key-operator-glow: rgba(37, 117, 252, 0.25);
+
+    --key-sci-bg: rgba(0, 0, 0, 0.01);
+    --key-sci-border: rgba(0, 0, 0, 0.03);
+    --key-sci-hover: rgba(0, 0, 0, 0.04);
+    --key-sci-text: #4f46e5;
+
+    --key-action-bg: rgba(220, 38, 38, 0.06);
+    --key-action-border: rgba(220, 38, 38, 0.15);
+    --key-action-hover: rgba(220, 38, 38, 0.12);
+    --key-action-text: #dc2626;
+    --key-action-glow: rgba(220, 38, 38, 0.2);
+
+    --key-equal-bg: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+    --key-equal-text: #ffffff;
+    --key-equal-glow: rgba(37, 117, 252, 0.4);
+
+    --panel-header-border: rgba(0, 0, 0, 0.06);
+}
+
+/* 3. Neon Theme */
+.theme-neon {
+    --bg-gradient: radial-gradient(circle, #050508 0%, #000000 100%);
+    --glow-color-1: rgba(255, 0, 127, 0.35);
+    --glow-color-2: rgba(0, 255, 240, 0.35);
+    --glow-color-3: rgba(57, 255, 20, 0.15);
+
+    --glass-bg: rgba(10, 10, 15, 0.85);
+    --glass-border: rgba(0, 255, 240, 0.2);
+    --glass-shadow: rgba(0, 255, 240, 0.1);
+
+    --text-primary: #00ffff;
+    --text-secondary: #ff007f;
+    --text-accent: #39ff14;
+
+    --key-num-bg: rgba(0, 0, 0, 0.5);
+    --key-num-border: rgba(255, 255, 255, 0.1);
+    --key-num-hover: rgba(255, 255, 255, 0.15);
+    --key-num-text: #ffffff;
+
+    --key-operator-bg: rgba(0, 255, 240, 0.05);
+    --key-operator-border: #00ffff;
+    --key-operator-hover: rgba(0, 255, 240, 0.2);
+    --key-operator-text: #00ffff;
+    --key-operator-glow: rgba(0, 255, 240, 0.8);
+
+    --key-sci-bg: rgba(0, 0, 0, 0.5);
+    --key-sci-border: rgba(255, 0, 127, 0.3);
+    --key-sci-hover: rgba(255, 0, 127, 0.25);
+    --key-sci-text: #ff007f;
+
+    --key-action-bg: rgba(0, 0, 0, 0.5);
+    --key-action-border: #ff0055;
+    --key-action-hover: rgba(255, 0, 85, 0.25);
+    --key-action-text: #ff0055;
+    --key-action-glow: rgba(255, 0, 85, 0.8);
+
+    --key-equal-bg: #39ff14;
+    --key-equal-text: #000000;
+    --key-equal-glow: rgba(57, 255, 20, 0.9);
+
+    --panel-header-border: rgba(0, 255, 240, 0.2);
+}
+
+/* 4. Purple Theme */
+.theme-purple {
+    --bg-gradient: radial-gradient(circle at 50% 50%, #1e1338 0%, #0d071c 100%);
+    --glow-color-1: rgba(147, 51, 234, 0.3);
+    --glow-color-2: rgba(236, 72, 153, 0.25);
+    --glow-color-3: rgba(99, 102, 241, 0.2);
+
+    --glass-bg: rgba(29, 21, 49, 0.7);
+    --glass-border: rgba(147, 51, 234, 0.2);
+    --glass-shadow: rgba(0, 0, 0, 0.5);
+
+    --text-primary: #f3e8ff;
+    --text-secondary: #c084fc;
+    --text-accent: #f472b6;
+
+    --key-num-bg: rgba(255, 255, 255, 0.03);
+    --key-num-border: rgba(255, 255, 255, 0.05);
+    --key-num-hover: rgba(255, 255, 255, 0.07);
+    --key-num-text: #f3e8ff;
+
+    --key-operator-bg: rgba(147, 51, 234, 0.08);
+    --key-operator-border: rgba(147, 51, 234, 0.25);
+    --key-operator-hover: rgba(147, 51, 234, 0.2);
+    --key-operator-text: #c084fc;
+    --key-operator-glow: rgba(147, 51, 234, 0.45);
+
+    --key-sci-bg: rgba(255, 255, 255, 0.01);
+    --key-sci-border: rgba(255, 255, 255, 0.03);
+    --key-sci-hover: rgba(255, 255, 255, 0.05);
+    --key-sci-text: #a5b4fc;
+
+    --key-action-bg: rgba(236, 72, 153, 0.08);
+    --key-action-border: rgba(236, 72, 153, 0.25);
+    --key-action-hover: rgba(236, 72, 153, 0.2);
+    --key-action-text: #f472b6;
+    --key-action-glow: rgba(236, 72, 153, 0.4);
+
+    --key-equal-bg: linear-gradient(135deg, #d946ef 0%, #8b5cf6 100%);
+    --key-equal-text: #ffffff;
+    --key-equal-glow: rgba(217, 70, 239, 0.5);
+
+    --panel-header-border: rgba(147, 51, 234, 0.25);
+}
+
+/* 5. Blue Theme */
+.theme-blue {
+    --bg-gradient: radial-gradient(circle at 10% 20%, #031b2e 0%, #010a12 100%);
+    --glow-color-1: rgba(14, 165, 233, 0.35);
+    --glow-color-2: rgba(45, 212, 191, 0.2);
+    --glow-color-3: rgba(59, 130, 246, 0.15);
+
+    --glass-bg: rgba(9, 29, 46, 0.7);
+    --glass-border: rgba(14, 165, 233, 0.2);
+    --glass-shadow: rgba(0, 0, 0, 0.6);
+
+    --text-primary: #f0f9ff;
+    --text-secondary: #38bdf8;
+    --text-accent: #2dd4bf;
+
+    --key-num-bg: rgba(255, 255, 255, 0.03);
+    --key-num-border: rgba(255, 255, 255, 0.05);
+    --key-num-hover: rgba(255, 255, 255, 0.07);
+    --key-num-text: #f0f9ff;
+
+    --key-operator-bg: rgba(14, 165, 233, 0.08);
+    --key-operator-border: rgba(14, 165, 233, 0.25);
+    --key-operator-hover: rgba(14, 165, 233, 0.18);
+    --key-operator-text: #38bdf8;
+    --key-operator-glow: rgba(14, 165, 233, 0.45);
+
+    --key-sci-bg: rgba(255, 255, 255, 0.01);
+    --key-sci-border: rgba(255, 255, 255, 0.03);
+    --key-sci-hover: rgba(255, 255, 255, 0.05);
+    --key-sci-text: #93c5fd;
+
+    --key-action-bg: rgba(244, 63, 94, 0.08);
+    --key-action-border: rgba(244, 63, 94, 0.25);
+    --key-action-hover: rgba(244, 63, 94, 0.18);
+    --key-action-text: #fb7185;
+    --key-action-glow: rgba(244, 63, 94, 0.45);
+
+    --key-equal-bg: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+    --key-equal-text: #ffffff;
+    --key-equal-glow: rgba(6, 182, 212, 0.5);
+
+    --panel-header-border: rgba(14, 165, 233, 0.25);
+}
+
+
+/* ==========================================================================
+   BASE & RESET STYLES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-primary);
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    position: relative;
+    padding: 20px;
+    transition: background var(--transition-normal);
+}
+
+/* Background Animated Blobs */
+.bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: 0;
+    pointer-events: none;
+    transition: background var(--transition-normal);
+}
+
+.bg-glow-1 {
+    top: 15%;
+    left: 20%;
+    width: 350px;
+    height: 350px;
+    background: var(--glow-color-1);
+    animation: blob-float 15s infinite alternate ease-in-out;
+}
+
+.bg-glow-2 {
+    bottom: 15%;
+    right: 20%;
+    width: 400px;
+    height: 400px;
+    background: var(--glow-color-2);
+    animation: blob-float 20s infinite alternate-reverse ease-in-out;
+}
+
+.bg-glow-3 {
+    top: 50%;
+    left: 50%;
+    width: 300px;
+    height: 300px;
+    background: var(--glow-color-3);
+    transform: translate(-50%, -50%);
+}
+
+@keyframes blob-float {
+    0% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-40px) scale(1.15) translateX(30px); }
+    100% { transform: translateY(20px) scale(0.9) translateX(-20px); }
+}
+
+
+/* ==========================================================================
+   APP WRAPPER & GLASS CARD
+   ========================================================================== */
+.app-container {
+    width: 100%;
+    max-width: var(--calc-width);
+    position: relative;
+    z-index: 1;
+}
+
+/* Floating Card Base */
+.calculator-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-premium), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 24px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+    animation: calc-entrance 0.8s cubic-bezier(0.16, 1, 0.3, 1), floating-effect 6s infinite ease-in-out;
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+@keyframes calc-entrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes floating-effect {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+.calculator-card:hover {
+    box-shadow: 0 30px 60px var(--glass-shadow), inset 0 1px 2px rgba(255, 255, 255, 0.15);
+}
+
+
+/* ==========================================================================
+   HEADER CONTROLS
+   ========================================================================== */
+.calc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.brand-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-accent);
+    box-shadow: 0 0 10px var(--text-accent);
+}
+
+.brand h1 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    opacity: 0.9;
+}
+
+.controls-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.control-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: var(--transition-normal);
+    position: relative;
+}
+
+.control-btn:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.12);
+    transform: translateY(-2px);
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+}
+
+/* Theme Dropdown Drawer */
+.theme-dropdown {
+    position: relative;
+}
+
+.theme-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-radius: var(--radius-md);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    padding: 8px;
+    width: 140px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(0.95);
+    transition: opacity var(--transition-normal), transform var(--transition-normal), visibility var(--transition-normal);
+}
+
+.theme-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.theme-opt {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-secondary);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    text-align: left;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    width: 100%;
+}
+
+.theme-opt:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.theme-opt.active {
+    color: var(--text-accent);
+    background: rgba(255, 255, 255, 0.08);
+    font-weight: 600;
+}
+
+
+/* ==========================================================================
+   DISPLAY SCREEN
+   ========================================================================== */
+.calc-display-area {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+}
+
+/* Utilities Row: Copy & Paste */
+.screen-utils {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    align-items: center;
+    position: relative;
+}
+
+.util-action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.util-action-btn:hover {
+    opacity: 1;
+    transform: translateY(-1px);
+}
+
+.util-action-btn:active {
+    transform: scale(0.95);
+}
+
+/* Toast popup when copied */
+.toast-popup {
+    position: absolute;
+    right: 0;
+    top: -30px;
+    background: var(--text-accent);
+    color: #000;
+    font-weight: 600;
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(5px);
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+    pointer-events: none;
+}
+
+.toast-popup.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.screen-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: 100%;
+}
+
+/* Display Lines */
+.calc-sub-display {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    min-height: 24px;
+    width: 100%;
+    text-align: right;
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none; /* Hide scrollbar for clean UI */
+}
+
+.calc-sub-display::-webkit-scrollbar {
+    display: none;
+}
+
+.calc-main-display {
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    min-height: 48px;
+    width: 100%;
+    text-align: right;
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: 4px 0;
+    scrollbar-width: none;
+    letter-spacing: -0.02em;
+    transition: font-size var(--transition-fast);
+}
+
+.calc-main-display::-webkit-scrollbar {
+    display: none;
+}
+
+/* Sub-display live preview */
+.calc-preview-display {
+    font-size: 1.1rem;
+    color: var(--text-accent);
+    min-height: 20px;
+    width: 100%;
+    text-align: right;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    opacity: 0.65;
+}
+
+.calc-preview-display::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* ==========================================================================
+   KEYBOARD HELPER MODE TRIGGER VISUAL
+   ========================================================================== */
+.keyboard-tip {
+    font-size: 0.75rem;
+    color: var(--text-accent);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed var(--glass-border);
+    border-radius: var(--radius-sm);
+    padding: 6px;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-5px);
+    transition: opacity var(--transition-normal), transform var(--transition-normal);
+}
+
+.keyboard-tip.active {
+    opacity: 0.7;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+/* ==========================================================================
+   KEYPAD GRID
+   ========================================================================== */
+.calc-keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* Individual Keys */
+.key {
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    font-size: 1.15rem;
+    font-weight: 500;
+    height: 52px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    transition: background var(--transition-normal), 
+                border-color var(--transition-normal), 
+                color var(--transition-normal), 
+                transform var(--transition-fast), 
+                box-shadow var(--transition-normal);
+}
+
+/* Ripple Layer */
+.ripple {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple-effect 0.4s linear;
+    pointer-events: none;
+}
+
+@keyframes ripple-effect {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* 1. Numbers Keys Styles */
+.btn-num {
+    background: var(--key-num-bg);
+    border-color: var(--key-num-border);
+    color: var(--key-num-text);
+}
+
+.btn-num:hover {
+    background: var(--key-num-hover);
+    border-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+/* 2. Advanced Scientific Keys */
+.btn-sci {
+    background: var(--key-sci-bg);
+    border-color: var(--key-sci-border);
+    color: var(--key-sci-text);
+    font-size: 0.95rem;
+}
+
+.btn-sci:hover {
+    background: var(--key-sci-hover);
+    border-color: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+}
+
+/* 3. Operators Keys */
+.btn-operator {
+    background: var(--key-operator-bg);
+    border-color: var(--key-operator-border);
+    color: var(--key-operator-text);
+    font-size: 1.25rem;
+}
+
+.btn-operator:hover {
+    background: var(--key-operator-hover);
+    box-shadow: 0 0 12px var(--key-operator-glow);
+    transform: translateY(-2px);
+}
+
+/* 4. Action Keys (AC, Clear) */
+.btn-action {
+    background: var(--key-action-bg);
+    border-color: var(--key-action-border);
+    color: var(--key-action-text);
+}
+
+.btn-action:hover {
+    background: var(--key-action-hover);
+    box-shadow: 0 0 12px var(--key-action-glow);
+    transform: translateY(-2px);
+}
+
+/* 5. Equals Key (Large highlight bar) */
+.btn-equal {
+    grid-column: span 4;
+    background: var(--key-equal-bg);
+    color: var(--key-equal-text);
+    font-weight: 700;
+    font-size: 1.4rem;
+    height: 56px;
+    box-shadow: 0 4px 15px var(--key-equal-glow);
+}
+
+.btn-equal:hover {
+    opacity: 0.95;
+    box-shadow: 0 6px 20px var(--key-equal-glow), 0 0 10px rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Key Active press animations (Universal) */
+.key:active, .key.active-press {
+    transform: scale(0.93) translateY(1px);
+    box-shadow: none;
+    transition: transform var(--transition-fast);
+}
+
+/* Neon themes pressed highlight state */
+.theme-neon .key.active-press {
+    border-color: var(--text-accent) !important;
+    box-shadow: 0 0 15px var(--text-accent) !important;
+}
+
+
+/* ==========================================================================
+   COLLAPSIBLE HISTORY PANEL
+   ========================================================================= */
+.history-panel {
+    position: absolute;
+    top: 0;
+    right: -100%; /* Initially hidden offscreen */
+    width: 100%;
+    height: 100%;
+    background: var(--glass-bg);
+    border-left: 1px solid var(--glass-border);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-radius: var(--radius-lg);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+    transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.history-panel.open {
+    right: 0;
+}
+
+.history-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--panel-header-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.history-header h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* History Content Wrapper */
+.history-list-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--glass-border) transparent;
+}
+
+.history-list-wrapper::-webkit-scrollbar {
+    width: 6px;
+}
+
+.history-list-wrapper::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 3px;
+}
+
+.history-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.history-empty {
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: 0.9rem;
+    margin-top: 40px;
+    opacity: 0.7;
+}
+
+/* History Item */
+.history-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    position: relative;
+    transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.history-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.08);
+    transform: translateX(-2px);
+}
+
+.history-item-exp {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-align: right;
+    word-break: break-all;
+}
+
+.history-item-res {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-accent);
+    text-align: right;
+    word-break: break-all;
+}
+
+/* Delete single item icon */
+.history-delete-btn {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.history-item:hover .history-delete-btn {
+    opacity: 1;
+}
+
+.history-delete-btn:hover {
+    background: rgba(239, 68, 68, 0.18);
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* Adjust history text alignment if hover icon is present */
+.history-item:hover .history-item-exp,
+.history-item:hover .history-item-res {
+    padding-left: 20px;
+}
+
+/* Clear History Footer button */
+.history-footer {
+    padding: 16px;
+    border-top: 1px solid var(--panel-header-border);
+    display: flex;
+    justify-content: center;
+}
+
+.clear-history-btn {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+    padding: 10px 18px;
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: var(--transition-normal);
+    width: 100%;
+    justify-content: center;
+}
+
+.clear-history-btn:hover {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.25);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.clear-history-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+
+/* ==========================================================================
+   ANIMATIONS & EDGE STATE STYLING
+   ========================================================================== */
+/* Display pulse animation when evaluation completes */
+.pulse {
+    animation: success-pulse 0.4s ease-out;
+}
+
+@keyframes success-pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); color: var(--text-accent); }
+    100% { transform: scale(1); }
+}
+
+/* Shake animation for erroneous/invalid states */
+.shake {
+    animation: error-shake 0.4s ease-in-out;
+}
+
+@keyframes error-shake {
+    0%, 100% { transform: translateX(0); }
+    15%, 45%, 75% { transform: translateX(-8px); }
+    30%, 60%, 90% { transform: translateX(8px); }
+}
+
+
+/* ==========================================================================
+   ACCESSIBILITY & FOCUS CONTROLS
+   ========================================================================== */
+button:focus-visible,
+[tabindex="0"]:focus-visible {
+    outline: 2px solid var(--text-accent);
+    outline-offset: 2px;
+}
+
+/* Screen readers support hidden label */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (DESKTOP / TABLET / MOBILE)
+   ========================================================================== */
+
+/* 1. Large devices (Desktop / Laptops) */
+@media (min-width: 768px) {
+    :root {
+        --calc-width: 440px;
+    }
+    
+    .calculator-card {
+        padding: 32px;
+        gap: 24px;
+    }
+    
+    .calc-keypad {
+        gap: 14px;
+    }
+    
+    .key {
+        height: 60px;
+        font-size: 1.25rem;
+    }
+    
+    .btn-sci {
+        font-size: 1.05rem;
+    }
+    
+    .btn-equal {
+        height: 64px;
+    }
+}
+
+/* 2. Extra large screens - floating effect is visible, screen is centered */
+@media (min-height: 800px) and (min-width: 1024px) {
+    /* Slightly translate back for premium overlay */
+}
+
+/* 3. Small screens (Mobile and smaller) */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .calculator-card {
+        border-radius: var(--radius-md);
+        padding: 16px;
+        gap: 16px;
+    }
+    
+    .calc-display-area {
+        padding: 12px 16px;
+    }
+    
+    .calc-main-display {
+        font-size: 1.85rem;
+        min-height: 40px;
+    }
+    
+    .calc-keypad {
+        gap: 8px;
+    }
+    
+    .key {
+        height: 48px;
+        font-size: 1.05rem;
+        border-radius: var(--radius-sm);
+    }
+    
+    .btn-sci {
+        font-size: 0.85rem;
+    }
+    
+    .btn-equal {
+        height: 52px;
+    }
+    
+    .history-panel {
+        border-radius: var(--radius-md);
+    }
+}
+
+/* Portrait fine tuning for small heights */
+@media (max-height: 680px) {
+    .calculator-card {
+        animation: calc-entrance 0.8s cubic-bezier(0.16, 1, 0.3, 1); /* Disable float effect to save GPU & rendering jitter */
+        gap: 12px;
+    }
+    
+    .key {
+        height: 44px;
+    }
+    
+    .btn-equal {
+        height: 48px;
+    }
+}
